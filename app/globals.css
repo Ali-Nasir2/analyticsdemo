@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg: 9 12 18;
+  --fg: 236 242 255;
+  --card: 13 18 28;
+  --border: 38 48 72;
+  --muted: 161 173 196;
+  --accent: 102 217 255; /* cyan */
+  --danger: 255 88 116;
+  --warn: 255 196 64;
+  --ok: 112 255 179;
+}
+
+html, body {
+  height: 100%;
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+}
+
+.noise::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:0.10;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.bg-grid{
+  background-image:
+    radial-gradient(1200px 800px at 20% -10%, rgb(var(--accent) / 0.22), transparent 60%),
+    radial-gradient(900px 600px at 90% 10%, rgb(158 98 255 / 0.18), transparent 55%),
+    radial-gradient(700px 500px at 50% 120%, rgb(112 255 179 / 0.14), transparent 55%),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.02) 1px, transparent 1px),
+    linear-gradient(to right, rgb(255 255 255 / 0.02) 1px, transparent 1px);
+  background-size: auto, auto, auto, 56px 56px, 56px 56px;
+  background-position: center, center, center, center, center;
+}
+
+* { scrollbar-color: rgb(var(--border)) rgb(var(--bg)); }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: rgb(var(--border)); border-radius: 999px; }
+*::-webkit-scrollbar-track { background: rgb(var(--bg)); }

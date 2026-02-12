@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { ensureTick, triggerMode, setRate, resetEngine, getPublicState } from "@/lib/engine/state";
-import type { Mode } from "@/lib/engine/types";
+import type { Mode } from "@/lib/clientEngine/types";
 
 export const runtime = "nodejs";
 
